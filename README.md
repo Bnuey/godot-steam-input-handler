@@ -11,13 +11,14 @@ SteamInput is annoying to interface with. After many hours of work I present you
 - Input Action Glyphs
 
 # Requirements
-Steam AppID
-steam_input_manifest file with your actions (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
-controller mapping vdf ([template](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
+- Steam AppID
+- [GodotSteam](https://codeberg.org/godotsteam/godotsteam)
+- steam_input_manifest file that includes your actions (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
+- controller mapping vdf (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
 
 # Installation
-Grab the latest version from the Releases tab and drop bgs_input_handler into your Godot Project's addons folder
-Enable the addon in Project Settings > Plugins
+- Grab the latest version from the [Releases](https://github.com/Bnuey/godot-steam-input-handler/releases) tab and drop bgs_input_handler into your Godot Project's addons folder.
+- Enable the addon in Project Settings > Plugins
 
 # Setup
 Ensure your steam_input_manifest is properly set in Steamworks/Application/SteamInput
@@ -27,9 +28,8 @@ Ensure your steam_input_manifest is properly set in Steamworks/Application/Steam
 <img width="649" height="169" alt="2026_12_11-13:31:57" src="https://github.com/user-attachments/assets/ca0848f6-4798-491f-ba09-9401dbc49cf1" />
 
 
-
 Make a second steam_input folder INSIDE your Godot Project that contains the same files
-(When running Godot Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project)
+(When running the Godot Editor, Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project and direct steam to it via the MANIFEST_PATH (see below))
 
 Open the new InputHandler.gd Autoload Singleton that was added when enabling the plugin.
 Set the 
@@ -45,17 +45,35 @@ The `Public Functions` code region in InputHandler.gd has everything you should 
 
 The InputHandler will only accept input from devices that are in the _active_input_devices list. 
 
-### add_active_controller
 
-### remove_active_controller
+### add_active_controller(handle: int)
+Adds a given controller handle to active_input_devices
 
-### change_action_set
+### remove_active_controller(handle: int)
+Removes a given controller handle from active_input_devices
 
-### show_binding_panel
+### change_action_set(action_set_name: String)
+Changes the action set to a different one defined in your input_manifest
 
-### get_glyph(action: String, action_set_name: String = "")
+### show_binding_panel(device: int = -10) -> bool
+Opens Steam's controller binding screen for the active controller (needs the Steam overlay).
+Returns false if there's no controller, Steam isn't initialised, or the overlay isn't available.
 
-### get_controller_glyph(handle: int)
+### get_glyph(action: String, action_set_name: String) -> Texture2D
+Get the input icon for a given `action` on a given `action_set`
 
-# Troubleshooting
+### get_controller_glyph(handle: int) -> Texture2D
+Gets the proper controller icon based on the inputted controller handle
 
+# Demo.tscn
+If you open the demo.tscn scene (res://addons/bgs_input_handler/demo/demo.tscn) you can see if Steam is detecting your controllers, add them to the active controllers, and see if Input Glyphs are working properly
+
+Input Glyphs are the last thing in the chain, so if those are working that means everything is set up correctly (steamworks, input_manifest, action sets, actions, **actions bound to buttons**, glyph params are set properly)
+
+# Potential Improvements
+This is definitely not a perfect solution, there are many things I might want to change, or you can contribute to if you want to make me happy :3
+
+- Better Error Handling
+- Option for Menu Navigation Forwarding
+- Automatic Action Sets and Game Actions
+- Keyboard glyphs that work
