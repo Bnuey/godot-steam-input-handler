@@ -1,17 +1,19 @@
 # What is this?
-SteamInput is annoying to interface with. After many hours of work I present you with an FOSS InputHandler that is meant to work with GodotSteam.
+SteamInput is annoying to interface with. After many hours of work I present I put together a pretty good InputHandler that properly interfaces with [GodotSteam](https://codeberg.org/godotsteam/godotsteam) and [SteamInput](https://partner.steamgames.com/doc/features/steam_controller) to allow you to use [SteamInput's In-Game Actions](https://partner.steamgames.com/doc/features/steam_controller/iga_file) easily in any Godot project +4.x.
 
-# Features
 <img width="853" height="316" alt="2026_12_11-13:21:59" src="https://github.com/user-attachments/assets/9378f8d7-d818-4a2c-b166-f0b788a55ed5"/>
 
-- Game Actions
-- Action Sets
+# Features
+- In-Game Action support
+- Action Set support
 - Automatic Action Set Switching
-- Controller Glyphs
-- Input Action Glyphs
+- Keyboard Fallback
+- Dynamic `In-Game Action` Control Glyphs
+- Input Device Glyphs
+
 
 # Requirements
-- Steam AppID
+- Steam App ID
 - [GodotSteam](https://codeberg.org/godotsteam/godotsteam)
 - steam_input_manifest file that includes your actions (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
 - controller mapping vdf (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
@@ -27,18 +29,22 @@ Ensure your steam_input_manifest is properly set in Steamworks/Application/Steam
 <img width="769" height="353" alt="2026_12_11-13:31:05" src="https://github.com/user-attachments/assets/2231ba8d-80d4-4837-a969-ed026bac6e1c" />
 <img width="649" height="169" alt="2026_12_11-13:31:57" src="https://github.com/user-attachments/assets/ca0848f6-4798-491f-ba09-9401dbc49cf1" />
 
+<img width="382" height="177" alt="2026_12_11-14:30:11" src="https://github.com/user-attachments/assets/39875367-2f21-44e3-a883-eb323d1dda70" />
 
-Make a second steam_input folder INSIDE your Godot Project that contains the same files
-(When running the Godot Editor, Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project and direct steam to it via the MANIFEST_PATH (see below))
+Make a second steam_input folder INSIDE your Godot Project that contains the same files.
+When running the Godot Editor, Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project and direct steam to it via the MANIFEST_PATH (see below)
 
-Open the new InputHandler.gd Autoload Singleton that was added when enabling the plugin.
-Set the 
+Open InputHandler.gd which was automatically added in the ProjectSettings > Globals tab when you enabled the plugin. Set all of the following constants:
 - EDITOR_APP_ID = Your game's AppID
 - MANIFEST_PATH = (your steam_input folder inside your Godot Project (IE res://steam_input/steam_input_manifest.vdf)
 - ACTION_SETS = Any action sets you have defined, by default you need at least one
 - DIGITAL_ACTIONS = Your digital actions (Interact, Reload, Jump, Crouch)
 - ANALOG_ACTIONS = Your Analog actions (Move, Look)
 - STEAM_UI_MAP = The steam actions that are intended to control the menus. These inputs will be forwarded to Godot's built in UI actions. This allows you to rebind menu navigation if you want to
+
+## Godot Controls
+Ensure that all of your actions inside of Godot do not have controls for controllers, only keyboard.
+Keyboard controls are handled through Godot directly and Controllers are handled through SteamInput
 
 # Usage
 The `Public Functions` code region in InputHandler.gd has everything you should need to interface with SteamInput.
@@ -70,10 +76,11 @@ If you open the demo.tscn scene (res://addons/bgs_input_handler/demo/demo.tscn) 
 
 Input Glyphs are the last thing in the chain, so if those are working that means everything is set up correctly (steamworks, input_manifest, action sets, actions, **actions bound to buttons**, glyph params are set properly)
 
-# Potential Improvements
-This is definitely not a perfect solution, there are many things I might want to change, or you can contribute to if you want to make me happy :3
+# Roadmap
+This is definitely not a perfect solution that can be improved in many different ways. It's more so a great starting point for someone trying to use Game Actions in their own project. The features listed below would bring my InputHandler closer to my finalized vision.
 
-- Better Error Handling
-- Option for Menu Navigation Forwarding
-- Automatic Action Sets and Game Actions
-- Keyboard glyphs that work
+- [ ] Support for multiple players
+- [ ] Better Error Handling
+- [ ] Option for Menu Navigation Forwarding
+- [ ] Automatic Action Sets and Game Actions
+- [ ] Keyboard glyphs that work
