@@ -1,0 +1,56 @@
+# What is this?
+SteamInput is annoying to interface with. After many hours of work I present you with an FOSS InputHandler that is meant to work with GodotSteam.
+
+# Features
+<img width="853" height="316" alt="2026_12_11-13:21:59" src="https://github.com/user-attachments/assets/9378f8d7-d818-4a2c-b166-f0b788a55ed5" />
+- Game Action integration
+- Automatic Action Set Switching
+- Controller Glyphs
+- Action Glyphs
+
+# Requirements
+Steam AppID
+steam_input_manifest file with your actions (template can be found [here](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
+controller mapping vdf ([template](https://github.com/Bnuey/godot-steam-input-handler/tree/main/addons/bgs_input_handler/steam_input))
+
+# Installation
+Grab the latest version from the Releases tab and drop bgs_input_handler into your Godot Project's addons folder
+Enable the addon in Project Settings > Plugins
+
+# Setup
+Ensure your steam_input_manifest is properly set in Steamworks/Application/SteamInput
+(I recommend uploading a folder alongside your game executable called steam_input and SteamInput related files in there)
+<img width="769" height="353" alt="2026_12_11-13:31:05" src="https://github.com/user-attachments/assets/2231ba8d-80d4-4837-a969-ed026bac6e1c" />
+<img width="649" height="169" alt="2026_12_11-13:31:57" src="https://github.com/user-attachments/assets/ca0848f6-4798-491f-ba09-9401dbc49cf1" />
+
+Make a second steam_input folder INSIDE your Godot Project that contains the same files
+(When running Godot Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project)
+
+Open the new InputHandler.gd Autoload Singleton that was added when enabling the plugin.
+Set the 
+- EDITOR_APP_ID = Your game's AppID
+- MANIFEST_PATH = (your steam_input folder inside your Godot Project (IE res://steam_input/steam_input_manifest.vdf)
+- ACTION_SETS = Any action sets you have defined, by default you need at least one
+- DIGITAL_ACTIONS = Your digital actions (Interact, Reload, Jump, Crouch)
+- ANALOG_ACTIONS = Your Analog actions (Move, Look)
+- STEAM_UI_MAP = The steam actions that are intended to control the menus. These inputs will be forwarded to Godot's built in UI actions. This allows you to rebind menu navigation if you want to
+
+# Usage
+The `Public Functions` code region in InputHandler.gd has everything you should need to interface with SteamInput.
+
+The InputHandler will only accept input from devices that are in the _active_input_devices list. 
+
+### add_active_controller
+
+### remove_active_controller
+
+### change_action_set
+
+### show_binding_panel
+
+### get_glyph(action: String, action_set_name: String = "")
+
+### get_controller_glyph(handle: int)
+
+# Troubleshooting
+
