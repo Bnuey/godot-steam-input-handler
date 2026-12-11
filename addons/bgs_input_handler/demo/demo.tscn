@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://d2qo3crk0bfg"]
+
+[ext_resource type="PackedScene" uid="uid://cxhqimibluto" path="res://addons/bgs_input_handler/demo/device_selection.tscn" id="1_en3k7"]
+[ext_resource type="Script" uid="uid://coa26nesr62ps" path="res://addons/bgs_input_handler/demo/scripts/info.gd" id="1_qxbxf"]
+[ext_resource type="Script" uid="uid://1h8qlbhwmtlw" path="res://addons/bgs_input_handler/demo/demo.gd" id="1_trlr3"]
+[ext_resource type="PackedScene" uid="uid://jnnoxpf0n5ur" path="res://addons/bgs_input_handler/demo/glyph_override.tscn" id="2_qxbxf"]
+
+[node name="Demo" type="Control" unique_id=870848686]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_trlr3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=482083314]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=2051190348]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2" unique_id=1153684644]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=151355544]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "In order to get everything working you must have a steam_input_manifest, a steam app id, and then define your actions and actions sets in the InputHandler. You also need to set your steam_input_manifest on the SteamInput section on Steamworks
+
+The InputHandler also contains a state machine that can automatically switch action sets depending on the state. This needs to be defined manually"
+fit_content = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=42401780 node_paths=PackedStringArray("id", "action_sets", "manifest_path", "digital_actions", "analog_actions")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_qxbxf")
+id = NodePath("HBoxContainer/ID")
+action_sets = NodePath("HBoxContainer2/ActionSets")
+manifest_path = NodePath("HBoxContainer3/ManifestPath")
+digital_actions = NodePath("HBoxContainer4/DigitalActions")
+analog_actions = NodePath("HBoxContainer5/AnalogActions")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1571065764]
+layout_mode = 2
+
+[node name="AppIDLabel" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1776066924]
+layout_mode = 2
+text = "Steam App ID: "
+
+[node name="ID" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=73931845]
+layout_mode = 2
+text = "-1"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1355009104]
+layout_mode = 2
+
+[node name="ActionSetLabel" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=66115623]
+layout_mode = 2
+text = "Action Sets: "
+
+[node name="ActionSets" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1257817005]
+layout_mode = 2
+text = "-1"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1021211123]
+layout_mode = 2
+
+[node name="ManifestPathLabel" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1822455184]
+layout_mode = 2
+text = "Manifest Path: "
+
+[node name="ManifestPath" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1097355659]
+layout_mode = 2
+text = "-1"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=29679663]
+layout_mode = 2
+
+[node name="DigitalActionsLabel" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=1666863540]
+layout_mode = 2
+text = "Digital Actions: "
+
+[node name="DigitalActions" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=887771483]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "-1"
+clip_text = true
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=869509971]
+layout_mode = 2
+
+[node name="AnalogActionsLabel" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer5" unique_id=379200105]
+layout_mode = 2
+text = "Analog Actions: "
+
+[node name="AnalogActions" type="Label" parent="VBoxContainer/VBoxContainer2/HBoxContainer/VBoxContainer/HBoxContainer5" unique_id=2071057968]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "-1"
+clip_text = true
+
+[node name="AvaliableInputDevices" parent="VBoxContainer" unique_id=1115606097 instance=ExtResource("1_en3k7")]
+layout_mode = 2
+
+[node name="VBoxContainer" parent="VBoxContainer" unique_id=2126757213 instance=ExtResource("2_qxbxf")]
+layout_mode = 2

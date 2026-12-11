@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://blwg7u53w2gx3"]
+
+[ext_resource type="Script" uid="uid://cymt0kfpmjukh" path="res://addons/bgs_input_handler/device_selection/input_device_ui_card.gd" id="1_w5vgs"]
+[ext_resource type="PackedScene" uid="uid://bbik5b4rqf77a" path="res://addons/bgs_input_handler/device_glyph.tscn" id="2_khh6o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7x0ag"]
+
+[node name="InputDeviceCard" type="PanelContainer" unique_id=507900546 node_paths=PackedStringArray("device_icon", "device_id", "button")]
+offset_right = 64.0
+offset_bottom = 91.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7x0ag")
+script = ExtResource("1_w5vgs")
+device_icon = NodePath("Vbox/DeviceGlyph")
+device_id = NodePath("Vbox/DeviceID")
+button = NodePath("Button")
+
+[node name="Vbox" type="VBoxContainer" parent="." unique_id=1540693728]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="DeviceGlyph" parent="Vbox" unique_id=927409811 instance=ExtResource("2_khh6o")]
+layout_mode = 2
+
+[node name="DeviceID" type="Label" parent="Vbox" unique_id=1847123892]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "ID"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1351064273]
+self_modulate = Color(1, 1, 1, 0.5529412)
+layout_mode = 2
+theme_type_variation = &"invisible_button"

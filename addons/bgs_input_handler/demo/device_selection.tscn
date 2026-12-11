@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cxhqimibluto"]
+
+[ext_resource type="Script" uid="uid://jpfevgf6f817" path="res://addons/bgs_input_handler/device_selection/avaliable_devices_ui.gd" id="1_36wkm"]
+[ext_resource type="PackedScene" uid="uid://blwg7u53w2gx3" path="res://addons/bgs_input_handler/device_selection/input_device_ui_card.tscn" id="2_0c0yy"]
+
+[node name="AvaliableInputDevices" type="VBoxContainer" unique_id=1115606097]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=18853629]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1416630714]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Avaliable Devices"
+
+[node name="AllDevices" type="HBoxContainer" parent="HBoxContainer" unique_id=938498924]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_36wkm")
+device_card_scene = ExtResource("2_0c0yy")
+
+[node name="Label4" type="RichTextLabel" parent="HBoxContainer" unique_id=488577274]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Devices in this list are currently recognized by Steam"
+fit_content = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=665569163]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer2" unique_id=628184930]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Active Devices"
+
+[node name="ActiveDevices" type="HBoxContainer" parent="HBoxContainer2" unique_id=1870381171]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_36wkm")
+active_devices_only = true
+device_card_scene = ExtResource("2_0c0yy")
+
+[node name="Label3" type="RichTextLabel" parent="HBoxContainer2" unique_id=1099654811]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Devices in this list are considered 'active' and InputHandler will recieve inputs from all controllers in this group (_active_input_devices)"
+fit_content = true

@@ -1,0 +1,93 @@
+"Action Manifest"
+{
+	"configurations"
+	{
+		"controller_generic"
+		{
+			"0"
+			{
+				"path"	"generic_gamepad.vdf"
+			}
+		}
+		"controller_triton"
+		{
+			"0"
+			{
+				"path"	"steam_controller_2026.vdf"
+			}
+		}
+		"controller_xboxone"
+		{
+			"0"
+			{
+				"path"	"xbox_controller.vdf"
+			}
+		}
+	}
+
+	"actions"
+	{
+		"Game"
+		{
+			"title"	"#Set_Game"
+
+			"StickPadGyro"
+			{
+				"move"
+				{
+					"title"			"#Action_Move"
+					"input_mode"	"joystick_move"
+				}
+				"look"
+				{
+					"title"			"#Action_Look"
+					"input_mode"	"absolute_mouse"
+				}
+			}
+
+			"Button"
+			{
+				"interact"			"#Action_Interact"
+				"action_1"			"#Action_Action1"
+				"action_2"			"#Action_Action2"
+				"action_3"			"#Action_Action3"
+			}
+		}
+
+		"Menu"
+		{
+			"title"	"#Set_Menu"
+
+			"Button"
+			{
+				"menu_up"			"#Action_MenuUp"
+				"menu_down"			"#Action_MenuDown"
+				"menu_left"			"#Action_MenuLeft"
+				"menu_right"			"#Action_MenuRight"
+				"menu_accept"			"#Action_MenuAccept"
+				"menu_cancel"			"#Action_MenuCancel"
+			}
+		}
+	}
+
+	"localization"
+	{
+		"english"
+		{
+			"Set_Game"				"Game"
+			"Set_Menu"				"Menu"
+			"Action_Move"				"Move"
+			"Action_Look"				"Look"
+			"Action_Interact"			"Interact"
+			"Action_Action1"			"Action 1"
+			"Action_Action2"			"Action 2"
+			"Action_Action3"			"Action 3"
+			"Action_MenuUp"			"Menu Up"
+			"Action_MenuDown"			"Menu Down"
+			"Action_MenuLeft"			"Menu Left"
+			"Action_MenuRight"			"Menu Right"
+			"Action_MenuAccept"			"Menu Accept"
+			"Action_MenuCancel"			"Menu Cancel"
+		}
+	}
+}

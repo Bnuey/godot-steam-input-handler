@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cu87rlnfdytc3"]
+
+[ext_resource type="Script" uid="uid://bd76amo6xt1m2" path="res://addons/bgs_input_handler/glyphs/input_glyph.gd" id="1_0fvts"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_12hmv"]
+
+[node name="AutoIcon" type="TextureRect" unique_id=1600615191]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+texture = SubResource("PlaceholderTexture2D_12hmv")
+expand_mode = 1
+script = ExtResource("1_0fvts")

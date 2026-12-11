@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://jnnoxpf0n5ur"]
+
+[ext_resource type="Texture2D" uid="uid://df46hedtbkudg" path="res://addons/bgs_input_handler/controller_icons/controller_generic.svg" id="1_7j51l"]
+[ext_resource type="Script" uid="uid://d0s5d2inwlxxu" path="res://addons/bgs_input_handler/glyphs/input_glyph_override_ui.gd" id="1_cjbs2"]
+[ext_resource type="Texture2D" uid="uid://d24emvhwc3v25" path="res://addons/bgs_input_handler/controller_icons/controller_keyboard.svg" id="2_cjbs2"]
+[ext_resource type="Texture2D" uid="uid://c6u4gux7dkxl2" path="res://addons/bgs_input_handler/controller_icons/controller_xboxone.svg" id="3_0gomu"]
+[ext_resource type="Script" uid="uid://1uup6ef6dxva" path="res://addons/bgs_input_handler/demo/focus_grabber.gd" id="3_t00ug"]
+[ext_resource type="Texture2D" uid="uid://gtup1ybnc4io" path="res://addons/bgs_input_handler/controller_icons/controller_switch_pro.svg" id="4_mf8wb"]
+[ext_resource type="Texture2D" uid="uid://dvffitwircikm" path="res://addons/bgs_input_handler/controller_icons/controller_playstation4.svg" id="5_qak7d"]
+[ext_resource type="Texture2D" uid="uid://bfx1qav88kwjs" path="res://addons/bgs_input_handler/controller_icons/controller_steam.svg" id="6_5q2ma"]
+[ext_resource type="PackedScene" uid="uid://cu87rlnfdytc3" path="res://addons/bgs_input_handler/input_glyph.tscn" id="7_7j51l"]
+
+[node name="VBoxContainer" type="VBoxContainer" unique_id=2126757213]
+offset_right = 384.0
+offset_bottom = 64.0
+
+[node name="Label" type="Label" parent="." unique_id=956580409]
+layout_mode = 2
+text = "Input Glyph Override"
+horizontal_alignment = 1
+
+[node name="DevicePromptOverride" type="HBoxContainer" parent="." unique_id=1105840548 node_paths=PackedStringArray("buttons")]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+script = ExtResource("1_cjbs2")
+buttons = [NodePath("AutoIcon/AutoButton"), NodePath("KeyboardIcon2/KeyboardButton"), NodePath("XboxIcon/XboxButton"), NodePath("SwitchIcon/SwitchButton"), NodePath("PSIcon/PSButton"), NodePath("SteamIcon/SteamButton")]
+
+[node name="AutoIcon" type="TextureRect" parent="DevicePromptOverride" unique_id=634860222]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("1_7j51l")
+expand_mode = 1
+
+[node name="AutoButton" type="Button" parent="DevicePromptOverride/AutoIcon" unique_id=912434328]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+theme_override_font_sizes/font_size = 10
+text = "AUTO"
+
+[node name="FocusGrabber" type="Node" parent="DevicePromptOverride/AutoIcon/AutoButton" unique_id=600691570]
+script = ExtResource("3_t00ug")
+
+[node name="KeyboardIcon2" type="TextureRect" parent="DevicePromptOverride" unique_id=341398593]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_cjbs2")
+expand_mode = 1
+
+[node name="KeyboardButton" type="Button" parent="DevicePromptOverride/KeyboardIcon2" unique_id=2122797800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+
+[node name="XboxIcon" type="TextureRect" parent="DevicePromptOverride" unique_id=139275299]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_0gomu")
+expand_mode = 1
+
+[node name="XboxButton" type="Button" parent="DevicePromptOverride/XboxIcon" unique_id=1795124486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+
+[node name="SwitchIcon" type="TextureRect" parent="DevicePromptOverride" unique_id=1363063259]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_mf8wb")
+expand_mode = 1
+
+[node name="SwitchButton" type="Button" parent="DevicePromptOverride/SwitchIcon" unique_id=10729751]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+
+[node name="PSIcon" type="TextureRect" parent="DevicePromptOverride" unique_id=1900364460]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("5_qak7d")
+expand_mode = 1
+
+[node name="PSButton" type="Button" parent="DevicePromptOverride/PSIcon" unique_id=402221212]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+
+[node name="SteamIcon" type="TextureRect" parent="DevicePromptOverride" unique_id=2076780213]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("6_5q2ma")
+expand_mode = 1
+
+[node name="SteamButton" type="Button" parent="DevicePromptOverride/SteamIcon" unique_id=1409993338]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"invisible_button"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1930122801]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=701292079]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="AutoIcon" parent="VBoxContainer/HBoxContainer" unique_id=1600615191 instance=ExtResource("7_7j51l")]
+layout_mode = 2
+action = "interact"
+
+[node name="AutoIcon2" parent="VBoxContainer/HBoxContainer" unique_id=1128643173 instance=ExtResource("7_7j51l")]
+layout_mode = 2
+action = "action_1"
+
+[node name="AutoIcon3" parent="VBoxContainer/HBoxContainer" unique_id=1796491414 instance=ExtResource("7_7j51l")]
+layout_mode = 2
+action = "action_2"
+
+[node name="AutoIcon4" parent="VBoxContainer/HBoxContainer" unique_id=1353145698 instance=ExtResource("7_7j51l")]
+layout_mode = 2
+action = "action_3"
+
+[node name="Label" type="RichTextLabel" parent="VBoxContainer" unique_id=492437903]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "If these Icons are showing up everything should be working"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1

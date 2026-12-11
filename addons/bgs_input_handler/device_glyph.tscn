@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bbik5b4rqf77a"]
+
+[ext_resource type="Texture2D" uid="uid://df46hedtbkudg" path="res://addons/bgs_input_handler/controller_icons/controller_generic.svg" id="1_13hjf"]
+[ext_resource type="Script" uid="uid://8r50q57h0q30" path="res://addons/bgs_input_handler/device_selection/controller_glyph.gd" id="2_fbyuq"]
+
+[node name="DeviceGlyph" type="TextureRect" unique_id=927409811]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_13hjf")
+expand_mode = 5
+stretch_mode = 5
+script = ExtResource("2_fbyuq")
