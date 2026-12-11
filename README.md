@@ -2,11 +2,13 @@
 SteamInput is annoying to interface with. After many hours of work I present you with an FOSS InputHandler that is meant to work with GodotSteam.
 
 # Features
-<img width="853" height="316" alt="2026_12_11-13:21:59" src="https://github.com/user-attachments/assets/9378f8d7-d818-4a2c-b166-f0b788a55ed5" />
-- Game Action integration
+<img width="853" height="316" alt="2026_12_11-13:21:59" src="https://github.com/user-attachments/assets/9378f8d7-d818-4a2c-b166-f0b788a55ed5"/>
+
+- Game Actions
+- Action Sets
 - Automatic Action Set Switching
 - Controller Glyphs
-- Action Glyphs
+- Input Action Glyphs
 
 # Requirements
 Steam AppID
@@ -20,8 +22,11 @@ Enable the addon in Project Settings > Plugins
 # Setup
 Ensure your steam_input_manifest is properly set in Steamworks/Application/SteamInput
 (I recommend uploading a folder alongside your game executable called steam_input and SteamInput related files in there)
+<img width="1394" height="283" alt="2026_12_11-13:40:57" src="https://github.com/user-attachments/assets/a5599a1b-b6bf-457f-8b14-e8414ba93a65" />
 <img width="769" height="353" alt="2026_12_11-13:31:05" src="https://github.com/user-attachments/assets/2231ba8d-80d4-4837-a969-ed026bac6e1c" />
 <img width="649" height="169" alt="2026_12_11-13:31:57" src="https://github.com/user-attachments/assets/ca0848f6-4798-491f-ba09-9401dbc49cf1" />
+
+
 
 Make a second steam_input folder INSIDE your Godot Project that contains the same files
 (When running Godot Steam doesn't know where to find the steam_input_manifest so you have to create a second version of it in the project)
