@@ -2,11 +2,10 @@ extends Node
 
 #region USER MUST DEFINE
 # You have to change some of this stuff
-const EDITOR_APP_ID: int = -1 # Only used when running from the Godot editor.
+const EDITOR_APP_ID: int = 4761440 # Only used when running from the Godot editor.
 ## You need to have steam_input_manifest somewhere in your project, this currently points to the template one
 ## in the addon folder
 const MANIFEST_PATH: String = "res://addons/bgs_input_handler/steam_input/steam_input_manifest.vdf" 
-const CONTROLLER_GLYPHS_PATH: String = "res://addons/bgs_input_handler/controller_icons/"
 ## List all of your Steam Actions Sets listed in your manifest file
 const ACTION_SETS: PackedStringArray = ["Game", "Menu"]
 ## List all of your Digial Actions listed in your manifest file
@@ -43,6 +42,7 @@ const LOOK_FLIP_Y: bool = false  # Set to true if controller look up/down feels 
 
 #region Variables and Signals
 const KEYBOARD_MOUSE_DEVICE: int = -16
+const CONTROLLER_GLYPHS_PATH: String = "res://addons/bgs_input_handler/controller_icons/"
 const GLYPH_SIZE: int = Steam.INPUT_GLYPH_SIZE_MEDIUM
 const GLYPH_FLAGS: int = 0
 
@@ -101,10 +101,10 @@ var _last_used_device: int = 0:
 
 ## The inputhandler will only listen out for Input Events from devices in this array
 ## Call add_active_controller or remove_active_controller to interfrace with it
-var active_input_devices: Array[int]
+var _active_input_devices: Array[int]
 
 ## These are the controllers that steam recognizes which includes devices that
-## are and are not in the active_input_devices.
+## are and are not in the _active_input_devices.
 var _steam_controllers: Array[int] = []
 
 
@@ -121,7 +121,6 @@ var _controller_glyph_dict: Dictionary[String, CompressedTexture2D]
 var _mouse_delta: Vector2 = Vector2.ZERO
 var _look_this_frame: Vector2 = Vector2.ZERO
 #endregion
-
 
 #region Godot callbacks
 func _ready() -> void:
@@ -147,13 +146,17 @@ func _print(text: String) -> void:
 #endregion
 
 #region Public Functions
-func push_context(state: INPUT_STATE) -> void:
-	input_context_stack.append(input_state)
-	input_state = state
+func add_active_controller(handle: int) -> void:
+	if _active_input_devices.has(handle) or not _steam_controllers.has(handle):
+		return
+	_active_input_devices.append(handle)
+	Steam.activateActionSet(handle, _current_set_handle())
+	active_input_devices_changed.emit()
 
-func pop_context() -> void:
-	if input_context_stack.is_empty(): return
-	input_state = input_context_stack.pop_back()
+func remove_active_controller(handle: int) -> void:
+	_active_input_devices.erase(handle)
+	_fix_last_used_device()
+	active_input_devices_changed.emit()
 
 func change_action_set(action_set_name: String) -> void:
 	if not ACTION_SETS.has(action_set_name): return
@@ -161,17 +164,13 @@ func change_action_set(action_set_name: String) -> void:
 	_apply_steam_action_set()
 	action_set_changed.emit(action_set_name)
 
-func add_active_controller(handle: int) -> void:
-	if active_input_devices.has(handle) or not _steam_controllers.has(handle):
-		return
-	active_input_devices.append(handle)
-	Steam.activateActionSet(handle, _current_set_handle())
-	active_input_devices_changed.emit()
+func push_context(state: INPUT_STATE) -> void:
+	input_context_stack.append(input_state)
+	input_state = state
 
-func remove_active_controller(handle: int) -> void:
-	active_input_devices.erase(handle)
-	_fix_last_used_device()
-	active_input_devices_changed.emit()
+func pop_context() -> void:
+	if input_context_stack.is_empty(): return
+	input_state = input_context_stack.pop_back()
 
 ## Opens Steam's controller binding screen for the active controller (needs the Steam overlay).
 ## Returns false if there's no controller, Steam isn't initialised, or the overlay isn't available.
@@ -183,37 +182,56 @@ func show_binding_panel(device: int = -10) -> bool:
 		return false
 	return bool(Steam.showBindingPanel(device))
 
-func is_gameplay_state() -> bool:
-	var state: = false
-	if not state: state = input_state == INPUT_STATE.GAMEPLAY
-	return state
+func get_active_controllers() -> Array:
+	return _active_input_devices
 
-func is_mouse_compatible_state() -> bool:
-	return input_state == INPUT_STATE.GAMEPLAY
+func get_all_controllers() -> Array:
+	return _steam_controllers
 
 ## Returns true if there are any _steam_controllers
 var is_controller_connected: bool:
 	get:
 		return _steam_controllers.size() > 0
 
-## Returns true if there are any active_input_devices
+## Returns true if there are any _active_input_devices
 var is_active_controller: bool:
 	get:
-		return active_input_devices.size() > 0
+		return _active_input_devices.size() > 0
 	
 
-func get_glyph(action: String, action_set_name: String = "") -> Texture2D:
+func get_glyph(action: String, action_set_name: String) -> Texture2D:
+	var target: int = _override_to_input_type(glyph_override)
+	if target == -1 and _last_used_device == -16:
+		target = 0
+	if target == 0:
+		for event: InputEvent in InputMap.action_get_events(action):
+			if event is InputEventKey:
+				return _get_key_glyph(_resolve_key(event as InputEventKey))
+			return null
+	
+	
 	var handle: int = _glyph_handle()
 	if handle == 0 or not _digital_handles.has(action):
 		return null
 	var origin: int = _origin_for(action, handle, _resolve_set_handle(action_set_name))
-	var target: int = _override_to_input_type(glyph_override)
 	if target == -1:
 		target = Steam.getInputTypeForHandle(handle) as int
+
 	var translated: int = Steam.translateActionOrigin(target, origin) as int
 	if translated != 0:
 		origin = translated
 	return _texture_for(origin) if origin != 0 else null
+
+func _get_key_glyph(key: Key) -> Texture2D:
+	var key_name: String = OS.get_keycode_string(key).to_lower()
+	print("KEY NAME: " + key_name)
+	var path: String = "res://addons/bgs_input_handler/keyboard_glyphs/keyboard_%s.svg" % key_name
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+func _resolve_key(event: InputEventKey) -> Key:
+	if event.physical_keycode != KEY_NONE:
+		return DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+	return event.keycode
 
 func get_controller_glyph(handle: int) -> Texture2D:
 	if handle == 0:
@@ -229,9 +247,9 @@ func get_controller_glyph(handle: int) -> Texture2D:
 
 #region Glyph Helpers
 func _glyph_handle() -> int:
-	if active_input_devices.has(_last_used_device):
+	if _active_input_devices.has(_last_used_device):
 		return _last_used_device
-	return active_input_devices[0] as int if not active_input_devices.is_empty() else 0
+	return _active_input_devices[0] as int if not _active_input_devices.is_empty() else 0
 
 func _origin_for(action: String, handle: int, set_handle: int) -> int:
 	var origins: Array = Steam.getDigitalActionOrigins(
@@ -250,6 +268,8 @@ func _override_to_input_type(type: INPUT_GLYPH_OVERRIDE) -> int:
 	match type:
 		INPUT_GLYPH_OVERRIDE.AUTO:
 			return -1
+		INPUT_GLYPH_OVERRIDE.KEYBOARD:
+			return 0
 		INPUT_GLYPH_OVERRIDE.XBOX:
 			return Steam.INPUT_TYPE_XBOXONE_CONTROLLER
 		INPUT_GLYPH_OVERRIDE.SWITCH:
@@ -424,7 +444,7 @@ func _poll_steam() -> void:
 	for action: String in DIGITAL_ACTIONS:
 		var action_handle: int = _digital_handles[action] as int
 		var presser: int = 0
-		for handle: int in active_input_devices:
+		for handle: int in _active_input_devices:
 			var data: Dictionary = Steam.getDigitalActionData(handle, action_handle) as Dictionary
 			if (data.get("active", false) as bool) and (data.get("state", false) as bool):
 				presser = handle
@@ -442,7 +462,7 @@ func _poll_steam() -> void:
 	for action: String in ANALOG_ACTIONS:
 		var action_handle: int = _analog_handles[action] as int
 		var strongest: Vector2 = Vector2.ZERO
-		for handle: int in active_input_devices:
+		for handle: int in _active_input_devices:
 			var data: Dictionary = Steam.getAnalogActionData(handle, action_handle) as Dictionary
 			var value: Vector2 = Vector2(data.get("x", 0.0) as float, data.get("y", 0.0) as float)
 			if value.length_squared() > strongest.length_squared():
@@ -470,7 +490,7 @@ func _apply_steam_action_set() -> void:
 		return
 	var set_handle: int = _current_set_handle()
 	if set_handle == 0: return
-	for handle: int in active_input_devices:
+	for handle: int in _active_input_devices:
 		Steam.activateActionSet(handle, set_handle)
 
 func _resolve_set_handle(action_set_name: String) -> int:
@@ -504,11 +524,11 @@ func _refresh_steam_controllers() -> void:
 	_steam_controllers = handles
 	_sync_active_controllers(previous)
 
-## Erase old controllers and add new ones to active_input_devices when necessary
+## Erase old controllers and add new ones to _active_input_devices when necessary
 func _sync_active_controllers(previous: Array[int]) -> void:
 	for handle: int in previous:
 		if not _steam_controllers.has(handle):
-			active_input_devices.erase(handle)
+			_active_input_devices.erase(handle)
 	for handle: int in _steam_controllers:
 		if not previous.has(handle):
 			add_active_controller(handle)
@@ -518,10 +538,10 @@ func _sync_active_controllers(previous: Array[int]) -> void:
 func _fix_last_used_device() -> void:
 	if _last_used_device == KEYBOARD_MOUSE_DEVICE and keyboard_mouse_enabled:
 		return
-	if active_input_devices.has(_last_used_device):
+	if _active_input_devices.has(_last_used_device):
 		return
-	if not active_input_devices.is_empty():
-		_set_last_used_device(active_input_devices[0])
+	if not _active_input_devices.is_empty():
+		_set_last_used_device(_active_input_devices[0])
 	elif keyboard_mouse_enabled:
 		_set_last_used_device(KEYBOARD_MOUSE_DEVICE)
 

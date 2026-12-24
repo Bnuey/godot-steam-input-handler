@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func _on_pressed() -> void:
-	if InputHandler.active_input_devices.has(device):
+	if InputHandler.get_active_controllers().has(device):
 		InputHandler.remove_active_controller(device)
 	else:
 		InputHandler.add_active_controller(device)

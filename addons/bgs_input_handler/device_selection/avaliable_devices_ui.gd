@@ -26,7 +26,7 @@ func _ready() -> void:
 
 func _redraw() -> void:
 	if not InputHandler._steam_ready: return
-	var device_list: Array = InputHandler.active_input_devices if active_devices_only else InputHandler._steam_controllers
+	var device_list: Array = InputHandler.get_active_controllers() if active_devices_only else InputHandler.get_all_controllers()
 	
 	_print("Active controllers: " + str(device_list))
 	
